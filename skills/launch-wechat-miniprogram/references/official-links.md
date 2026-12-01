@@ -63,6 +63,8 @@
 
 ## 查阅规则
 
+涉及组队、审核、预约或服务号通知时，从[微信业务通知](wechat-notifications.md)查当前账号的类目、公开模板库、客户端授权、服务端发送与真机收件。新版服务动态使用独立的模板和更新规则。[订阅消息总览](https://developers.weixin.qq.com/miniprogram/dev/framework/open-ability/subscribe-message-overview.html) · [新版一次性订阅消息](https://developers.weixin.qq.com/miniprogram/dev/framework/open-ability/subscribe-message-2)
+
 - 优先使用微信和腾讯云官方文档解决平台规则问题。
 - `wx.getUserInfo`、`wx.getUserProfile` 等历史接口链接用于识别和迁移旧代码，不代表推荐新项目使用。
 - 登录、支付、主体、类目、资质、隐私和审核结论必须按当前提审版本重新核验；不要从历史代码固定推断算法或平台政策。

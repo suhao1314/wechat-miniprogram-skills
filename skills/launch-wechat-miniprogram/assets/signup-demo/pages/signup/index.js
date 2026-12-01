@@ -10,7 +10,7 @@ const signup = createSignupService(storage);
 
 Page({
   data: { activeUser: "lin", activeUserName: "林同学", note: "", status: "", statusTone: "", bookingCount: 0, submitted: false },
-  onLoad() { this.refresh(true); },
+  // 首次展示与返回都从本地恢复一次，避免首次进入重复读。
   onShow() { this.refresh(true); },
   onShareAppMessage() {
     return { title: "校园活动报名", path: "/pages/signup/index" };

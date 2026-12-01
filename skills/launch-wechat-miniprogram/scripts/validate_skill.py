@@ -34,6 +34,7 @@ REQUIRED_FILES = [
     "scripts/verify-signup-devtools.ps1",
     "references/version-update.md",
     "references/state-persistence.md",
+    "references/field-lessons.md",
     "references/acceptance-tests.md",
     "references/source-process.md",
     "assets/project-docs/project-plan.md",

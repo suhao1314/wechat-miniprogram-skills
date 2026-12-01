@@ -13,7 +13,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python -m pip install Pillow==12.1.1
       - run: python scripts/validate_skill.py .
+      - name: Check the default entry and the optional page reviewer
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          for skill, policy in {"launch-wechat-miniprogram": "true", "wechat-page-qa": "false"}.items():
+              config = (Path("..") / skill / "agents/openai.yaml").read_text(encoding="utf-8")
+              values = re.findall(r"^  allow_implicit_invocation: (true|false)$", config, re.M)
+              if values != [policy]:
+                  raise SystemExit(f"{skill} must have allow_implicit_invocation: {policy}")
+          PY
       - run: python -m unittest discover -s tests -v
       - uses: actions/setup-node@v4
         with:
@@ -28,3 +40,18 @@ jobs:
         run: node --test tests/*.test.js
       - working-directory: skills/launch-wechat-miniprogram/assets/qa-module
         run: npm test
+  windows-page-probe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - working-directory: skills/launch-wechat-miniprogram/tools/visual-regression
+        run: npm ci --ignore-scripts
+      - name: Test screenshot and navigation with a simulated DevTools CLI
+        shell: pwsh
+        run: ./skills/launch-wechat-miniprogram/tests/test_probe_page_readonly.ps1 -TemporaryRoot $env:RUNNER_TEMP

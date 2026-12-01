@@ -1,6 +1,6 @@
 interface:
-  display_name: "微信小程序从零到上线与运营"
-  short_description: "从想法、截图或卡住的一步开始，做小程序、配后台、验收上线与交接"
-  default_prompt: "使用 $launch-wechat-miniprogram，结合我描述的实际场景和已有材料，从当前这一步帮我推进。"
+  display_name: "微信小程序工作流"
+  short_description: "从当前项目和进度开始，按需设计、开发、排错和验收，留存下次可用的经验"
+  default_prompt: "用 $launch-wechat-miniprogram，按我这个小程序的现状，从该做的一步开始。"
 policy:
   allow_implicit_invocation: true

@@ -4,7 +4,9 @@
   "appid": "touristappid",
   "setting": {
     "es6": true,
-    "minified": false,
+    "minified": true,
+    "minifyWXML": true,
+    "minifyWXSS": true,
     "urlCheck": true
   },
   "packOptions": {

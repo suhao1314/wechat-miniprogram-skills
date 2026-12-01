@@ -41,7 +41,7 @@ wechatide -c CLIENT check_wechatide_status --skill-version VERSION
 wechatide -c CLIENT automation_runtime_info --project PROJECT --action currentPage
 ```
 
-已有窗口只复用。确实没有目标项目窗口时才调用一次：
+同一项目路径复用其已开的窗口。用户在原项目操作、AI 要验收另一页时，准备不同路径的测试副本，将下方 `PROJECT` 换成该副本。可用 `liteMode` 开只含模拟器的窗口；`fullMode` 还带编辑器和调试器。后续查路由、切页、点控件和取图都使用同一测试路径。
 
 ```text
 wechatide -c CLIENT open_project_window --project PROJECT --window-mode fullMode
