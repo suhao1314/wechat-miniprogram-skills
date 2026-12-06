@@ -19,7 +19,7 @@ description: 微信小程序工作流。新建、接手、改版、排错、微�
 完整调度和共用规则见 [Skill 调度总图](https://github.com/suhao1314/ai-skill-index/blob/main/skill调度总图.md)。本 Skill 的新建到发布、验收和官方核验步骤不因接力而改变。
 
 1. 独立网站任务走[网站搭建与改版](https://github.com/suhao1314/web-product-delivery)，不要走本 Skill。
-2. 还没判断值不值得做，或要不要收费，先走[想法验证](https://github.com/suhao1314/product-idea-validation)；当不当生意、怎么定价走创业指导（尚未建仓，见索引）。本 Skill 的[运营与收入验证](references/operations-and-revenue.md)提供产品内动作，但获客文案和平台入口以[账号运营](https://github.com/suhao1314/platform-account-operations)、[文案撰写](https://github.com/suhao1314/chinese-copywriting)为准，不在这里另写一套。
+2. 还没判断值不值得做，或要不要收费，先走[想法验证](https://github.com/suhao1314/product-idea-validation)；当不当生意、怎么定价走[创业指导](https://github.com/suhao1314/startup-advisory)。本 Skill 的[运营与收入验证](references/operations-and-revenue.md)提供产品内动作，但获客文案和平台入口以[账号运营](https://github.com/suhao1314/platform-account-operations)、[文案撰写](https://github.com/suhao1314/chinese-copywriting)为准，不在这里另写一套。
 3. 抖音、快手、小红书、B 站做分享，不硬导到微信，也不走抖音小程序挂载。要引到微信小程序，走视频号、公众号、微信群或朋友圈，并按平台另写文案。
 4. 要办软著，用已交付的真实小程序源码和版本走[软件著作权登记](https://github.com/suhao1314/software-copyright-registration)。
 5. 宣传和口播走文案撰写与账号运营；要成片走 [AI 视频剪辑](https://github.com/suhao1314/ai-auto-video-editing)。
