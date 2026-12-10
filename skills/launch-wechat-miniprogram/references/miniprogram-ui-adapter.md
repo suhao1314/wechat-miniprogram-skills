@@ -160,7 +160,7 @@
 | 液桥拉丝、凸透镜折射 | Skyline 不支持 SVG 滤镜（`filter: url()`） | 不做；刻度放大只用遮罩加缩放 |
 | 等宽数字滚轮 | Skyline 无 `font-variant-numeric`，`@font-face` 只支持 ttf | 等宽 ttf 字体，或每位数字放固定宽度的格子 |
 | 触感 | — | `wx.vibrateShort` 的 light / medium / heavy，含义全项目一致，可关闭 |
-| 减少动效 | Skyline 媒体查询只支持深色模式；系统「减少动态效果」能否读取待核 | 在小程序内设「减少动效」开关，开启后去掉位移、形变和持续动画 |
+| 减少动效 | Skyline 媒体查询只支持深色模式；`wx.getSystemSetting` 无减少动效字段（2026-12-10 查[官方 API](https://developers.weixin.qq.com/miniprogram/dev/api/base/system/wx.getSystemSetting.html)）——**不能读取系统「减少动态效果」** | **必须**在小程序内设「减少动效」开关，开启后去掉位移、形变和持续动画 |
 | 开屏 | 没有可自定义的系统开屏 | 在首页首帧叠一层 1 秒内的动画层，播完移除，不拖首页请求 |
 | 版本覆盖 | Skyline 支持安卓 8.0.33+、iOS 8.0.34+，Windows/Mac 微信未支持 | 保留 WebView 兼容路径，Skyline 效果在 WebView 下退化后层级和品牌仍成立 |
 
