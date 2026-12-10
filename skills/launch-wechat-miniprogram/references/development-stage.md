@@ -163,6 +163,20 @@ python <skill-root>/scripts/validate_miniprogram_artifacts.py <project-root>
 
 必须提供不授权时的合理页面、资料修改和删除路径，并把用途写入隐私说明。
 
+### 原生头像昵称与隐私授权
+
+点头像的实际控件使用 `button open-type="chooseAvatar"`，从 `bindchooseavatar` 的 `e.detail.avatarUrl` 取临时文件。选图取消、平台拦截或回调无文件时保留原头像或默认头像。昵称使用可输入的 `input type="nickname"`，让微信在支持的客户端提供自己的候选，用户也能手输。候选是客户端交互，真机验证候选出现及选中后填入。原生头像、昵称控件从基础库 2.21.2 起可用，`bindnicknamereview` 从 2.29.1 起可用。[微信头像昵称填写](https://developers.weixin.qq.com/miniprogram/dev/framework/open-ability/userProfile.html) · [微信官方组件](https://github.com/wechat-miniprogram/mp-user-avatar)
+
+整表保存用带 `name` 的昵称输入框和原生 `form bindsubmit`、`button form-type="submit"`，从提交事件的 `e.detail.value` 取昵称。输入事件中的草稿仅用于交互反馈，提交值为空时按项目规则提示或省略，避免用旧草稿覆盖微信已清空的值。单字段失焦即保存时，参考微信官方组件，在支持 `bindnicknamereview` 的端先保留本次失焦值，等待 `e.detail.pass` 后再提交。服务端仍按项目规则校验昵称。[微信 form 组件](https://developers.weixin.qq.com/miniprogram/dev/component/form.html) · [微信官方组件的审核回调](https://raw.githubusercontent.com/wechat-miniprogram/mp-user-avatar/master/src/index.ts#L211)
+
+把产品协议勾选、微信平台隐私授权和资料提交分别建模。在自定义隐私弹窗中，`wx.onNeedPrivacyAuthorization` 的监听会覆盖前一次注册，多个入口共用同一处监听。等实际同意按钮 `open-type="agreePrivacyAuthorization"` 的 `bindagreeprivacyauthorization` 到达，用其真实 `id` 调用微信回调 `resolve({event: 'agree', buttonId})`，待执行的原接口或组件会继续。拒绝或关闭弹窗时以 `resolve({event: 'disagree'})` 结束这次调用。产品侧复选框及本地缓存只能记录自身状态。需要在昵称控件获得焦点前安排微信授权时，可按官方示例用 `wx.requirePrivacyAuthorize` 先触发；已同意时直接成功。两项 API 从基础库 2.32.3 起可用。[微信官方类型与说明](https://raw.githubusercontent.com/wechat-miniprogram/api-typings/master/types/wx/lib.wx.api.d.ts#L28715) · [微信官方昵称授权示例](https://developers.weixin.qq.com/s/jX7xWGmA7UKa)
+
+需要「先填资料，最后同意产品协议并提交」时，点微信字段再处理微信授权，手输入口保持可用。反例是在表单底部放社区协议，却要求先勾选才让用户选择手机号，或一选头像就开始登录、上传。正例是头像先本地预览，登录手机号的一次性凭证只在当前表单暂存，提交时核对产品协议与当前账号后再兑换一次。验证提交前无账号创建、手机号兑换和头像上传，短时失败可重试，凭证过期、切换手输、离开表单或切换账号时不沿用旧凭证。
+
+原生控件不要用初始化假状态置空，也不要一聚焦就锁死手输。反例是设初始 `privacyReady: false` 并将按钮写成 `open-type="{{privacyReady ? 'chooseAvatar' : ''}}"`（或同步置空 `getPhoneNumber`），把 `<input>` 在未同意时改渲染 `type="text"` 或在 `bindfocus` 中永久锁进手动输入，且页面未注册 `wx.onNeedPrivacyAuthorization` 与 `offNeedPrivacyAuthorization`；一旦 `wx.getPrivacySetting` 不支持或失败，头像与手机号立即点不动，点同意也没法回传微信 `resolve` 而循环报 `errno: 104`。另一常见错法是把 `<input type="nickname">` 的 `bindchange` 绑到带并发计数器的失焦审核回调上，引发连环回调丢弃有效昵称；以及遇到 `112` 缺范围错误后，`bindfocus` 仍调 `wx.hideKeyboard()` 收起键盘打断打字。正例是头像和手机号按钮始终保留原生 `open-type`，编辑态也不拦截先一键获取手机号后同意产品协议的顺序；在页面展示期用 `wx.onNeedPrivacyAuthorization` 收集挂起回调，离开或关闭时以 `{ event: 'disagree' }` 释放并解绑；`wx.getPrivacySetting` 仅作只读探针；昵称默认输出 `<input type="nickname" binderror="...">`，仅收到 `112` 或用户点切换时才转入普通输入并保留可切回入口，同页已遇 `112` 后聚焦跳过 `wx.hideKeyboard()`，且 `bindchange` 只同步草稿文本。同时在错误回调里区分 `errno: 104`（未授权，加冷却窗口防连环弹窗）与 `errno: 112`（`api scope is not declared in the privacy agreement`，平台隐私指引未生效或工具缓存旧配置）；注意开发者工具沙盒常对 `getPhoneNumber` 宽松放行而高版本基础库对 `chooseAvatar` 与 `input type="nickname"` 实时校验平台指引，两者表现不一时优先核查 `112` 与平台过审状态，不得靠删 `__usePrivacyCheck__` 或长期压低基础库替代正式修复。实测以离线微信编译校验模板属性保留、页面回归验证 `getPrivacySetting` 失败仍可点、`104` 冷却不重入与 `112` 键盘不退回及可见提示为准，原生弹窗与候选仍须真机验证。
+
+分别从登录、编辑资料等受影响入口验证未同意时同意、拒绝后重试、此前已同意、头像取消、手输昵称、选择微信昵称后直接提交、平台清空昵称、保存后重新打开。记录微信版本、设备及实际回读。模拟器可核对表单和业务分支，客户端候选和隐私状态以真机为准。提审前再按[隐私指引与代码清单](release-stage.md#隐私接口与平台指引一致)核对对应 AppID。
+
 ### 旧登录接口兼容审查
 
 维护旧项目时要能识别以下历史写法。它们只用于搜索和迁移，不能作为新项目模板，也不能因为代码还能编译就认定当前仍符合平台规则：
