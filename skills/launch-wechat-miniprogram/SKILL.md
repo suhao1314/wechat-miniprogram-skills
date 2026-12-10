@@ -25,7 +25,7 @@ description: 微信小程序工作流。新建、接手、改版、排错、微�
 5. 宣传和口播走文案撰写与账号运营；要成片走 [AI 视频剪辑](https://github.com/suhao1314/ai-auto-video-editing)。
 6. **素材按共用规则。** 正式图标、图片、头像、示例数据交付前列清单，缺的先提补法。页面里的用户头像、评价、商户 Logo 和数据要真实或明确标示意，不用姓氏圆圈头像或纯色块充数。见[共用规则](https://github.com/suhao1314/ai-skill-index/blob/main/skill调度总图.md#共用规则定稿后列清单缺料先提补法只用真实素材)。
 7. **界面质感和动效**（玻璃、同心圆角、配色比例、彩色阴影、水滴手感、原位放大、开屏、触感）按[界面质感与动效](https://github.com/suhao1314/interface-craft)的规则和各端对照来做；本 Skill 只管小程序能不能落地、怎么降级，见[界面质感技巧在小程序里怎么落](references/miniprogram-ui-adapter.md#界面质感技巧在小程序里怎么落)。三套方案、逐页确认和发布流程不变。
-8. **要同时出 App，或从小程序升级成 App**：App 侧主责是 [APP 开发与上架](https://github.com/suhao1314/app-delivery)，先评估微信小程序多端框架；小程序端仍按本 Skill。
+8. **要同时出 App，或从小程序升级成 App**：App 侧主责是 [APP 开发与上架](https://github.com/suhao1314/app-delivery)，先评估微信小程序多端框架；小程序端仍按本 Skill。两端互相跳转、账号打通和返回 App 的规则看 [深链与小程序互跳](https://github.com/suhao1314/app-delivery/blob/main/references/深链与小程序互跳.md)；App 沿用本 Skill 的流程骨架，差别见其 [对照表](https://github.com/suhao1314/app-delivery/blob/main/SKILL.md)。
 
 ## 目标
 
