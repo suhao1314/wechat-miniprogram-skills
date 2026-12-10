@@ -146,6 +146,26 @@
 
 非核心装饰若使用现代 CSS 方便预览，也必须提供已验证的降级效果；关闭该效果后，信息层级和品牌识别仍应成立。
 
+### 界面质感技巧在小程序里怎么落
+
+做法本身以[界面质感与动效](https://github.com/suhao1314/interface-craft)为准，这里只记小程序的限制和替代，不复制规范正文。上面的禁止项保留：毛玻璃不作为核心视觉，必须有实色降级。限制依据官方 [Skyline WXSS 样式支持与差异](https://developers.weixin.qq.com/miniprogram/dev/framework/runtime/skyline/wxss.html)（2026-10-16 版）、[共享元素动画](https://developers.weixin.qq.com/miniprogram/dev/framework/runtime/skyline/share-element.html)和 [Skyline 特性](https://developers.weixin.qq.com/miniprogram/dev/framework/runtime/skyline/features.html)，开工前按当次文档再核。
+
+| 技巧 | 小程序限制 | 替代或降级 |
+| --- | --- | --- |
+| 背景柔光场 | Skyline 的 `background-image` 不支持多张图 | 预渲染压缩背景图；或多个绝对定位 view 各放一个渐变 |
+| 彩色底影 + 顶左亮棱 | Skyline 的 `box-shadow` 不能叠加 | 彩影用阴影，亮棱改 1px 上边框或伪元素 |
+| 毛玻璃 | Skyline 的 `backdrop-filter`、`filter` 只支持单个函数，不支持 `url()`、`drop-shadow`，`backdrop-filter` 与 opacity 混用有问题；WebView 下部分安卓机掉帧 | 只给顶部栏、弹层等小面积，不给模糊层做透明度动画；准备半透明实底降级 |
+| 原位放大 | 需要 Skyline | `share-element`（需连续 Skyline 页或配合 `page-container`）；WebView 模式以真机为准，不行退成淡入加轻微放大 |
+| 水滴滑块、飞行轨迹 | 要在渲染线程跑才跟手 | Skyline worklet 动画 + 手势组件；WebView 模式退成普通弹性位移或直接展开 |
+| 液桥拉丝、凸透镜折射 | Skyline 不支持 SVG 滤镜（`filter: url()`） | 不做；刻度放大只用遮罩加缩放 |
+| 等宽数字滚轮 | Skyline 无 `font-variant-numeric`，`@font-face` 只支持 ttf | 等宽 ttf 字体，或每位数字放固定宽度的格子 |
+| 触感 | — | `wx.vibrateShort` 的 light / medium / heavy，含义全项目一致，可关闭 |
+| 减少动效 | Skyline 媒体查询只支持深色模式；系统「减少动态效果」能否读取待核 | 在小程序内设「减少动效」开关，开启后去掉位移、形变和持续动画 |
+| 开屏 | 没有可自定义的系统开屏 | 在首页首帧叠一层 1 秒内的动画层，播完移除，不拖首页请求 |
+| 版本覆盖 | Skyline 支持安卓 8.0.33+、iOS 8.0.34+，Windows/Mac 微信未支持 | 保留 WebView 兼容路径，Skyline 效果在 WebView 下退化后层级和品牌仍成立 |
+
+写进 `docs/miniapp/design-system.md` 时，每个用到的技巧记一行：用在哪、Skyline 做法、WebView 降级、真机验了哪台。
+
 ## 主动查找交互技巧
 
 设计新流程时，从用户最容易中断、重复操作或误触的步骤选题。先查已有规则，再主动查微信设计指南、TDesign 小程序示例或相关原始设计指南。对适用的技巧记录来源、适用条件及一个可执行的验收动作。将网页案例转成手机触控场景，核对目标端能力。已有方案能解决问题时直接复用。
